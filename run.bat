@@ -5,6 +5,12 @@ echo Starting Application...
 echo ========================================
 echo.
 
+:: Keep the local simulator bound to this computer and disable Flask debug mode.
+set "HOST=127.0.0.1"
+set "PORT=5000"
+set "FLASK_DEBUG=false"
+set "PYTHONUTF8=1"
+
 :: Check if virtual environment exists
 if not exist "venv" (
     echo ERROR: Virtual environment not found!

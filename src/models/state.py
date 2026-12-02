@@ -15,7 +15,7 @@ class SimulatorState:
         self._trades_list: List[Dict[str, Any]] = []
         self._is_simulator_running = False
         self._simulator_thread: Optional[threading.Thread] = None
-        self._global_initial_cash = 5000.0
+        self._global_initial_cash = 10000.0
         self._current_symbol = "AAPL"
         self._current_interval = "1m"
         self._current_period = "1d"
@@ -168,7 +168,7 @@ class SimulatorState:
             self._trades_list.clear()
             self._is_simulator_running = False
             self._simulator_thread = None
-            self._global_initial_cash = 5000.0
+            self._global_initial_cash = 10000.0
             self._current_symbol = "AAPL"
             self._current_interval = "1m"
             self._current_period = "1d"

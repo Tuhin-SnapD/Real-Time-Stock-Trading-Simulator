@@ -198,9 +198,6 @@ class DataFetcher:
                     data = self._fetch_current_data(stock, attempt)
                 
                 if not data.empty and self._validate_data(data):
-                    # Add synthetic data points for smoother charts
-                    data = self._add_synthetic_data_points(data)
-                    
                     # Update data buffer
                     self._update_data_buffer(data)
                     

@@ -9,7 +9,7 @@ class TradingConfig:
     default_symbol: str = "AAPL"
     default_interval: str = "1m"
     default_period: str = "1d"
-    default_initial_cash: float = 50000.0
+    default_initial_cash: float = 10000.0
     default_short_window: int = 5
     default_long_window: int = 20
     default_profit_threshold: float = 0.015
@@ -152,4 +152,4 @@ config = Config()
 
 def get_config() -> Config:
     """Get the global configuration instance."""
-    return config 
+    return config

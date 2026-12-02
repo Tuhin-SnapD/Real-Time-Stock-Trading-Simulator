@@ -185,6 +185,13 @@ class TradingStrategy:
     def _generate_trading_signals(self, signals: pd.DataFrame) -> pd.DataFrame:
         """Generate trading signals with improved logic."""
         try:
+            # Signals are recalculated over the complete provider history on every
+            # poll. Rebuild the strategy state from that history each time so the
+            # same bars produce the same events instead of depending on prior polls.
+            self.previous_signal = 0
+            self.entry_price = None
+            self.position_open = False
+
             # Initialize signal columns
             signals["crossover"] = 0
             signals["signal"] = 0
