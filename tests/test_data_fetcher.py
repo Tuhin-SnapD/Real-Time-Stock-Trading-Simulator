@@ -130,12 +130,11 @@ class TestDataFetcher(unittest.TestCase):
         self.assertTrue(result.empty)
         self.assertEqual(self.fetcher._consecutive_failures, 5)
     
-    def test_get_latest_price(self):
-        """Test getting latest price."""
-        # Set up mock data
-        self.fetcher.last_data = self.mock_data
-        
-        # Test getting latest price
+    @patch.object(DataFetcher, 'get_real_time_data')
+    def test_get_latest_price(self, mock_fetch):
+        """Test getting latest price without hitting the network."""
+        mock_fetch.return_value = self.mock_data
+
         price = self.fetcher.get_latest_price()
         self.assertEqual(price, 153.0)
     
@@ -151,14 +150,13 @@ class TestDataFetcher(unittest.TestCase):
         price = self.fetcher.get_latest_price()
         self.assertEqual(price, 153.0)
     
-    def test_get_latest_price_with_nan(self):
-        """Test getting latest price with NaN values."""
-        # Create data with NaN
+    @patch.object(DataFetcher, 'get_real_time_data')
+    def test_get_latest_price_with_nan(self, mock_fetch):
+        """Test getting latest price with NaN values, without hitting the network."""
         nan_data = self.mock_data.copy()
         nan_data.loc[2, 'Close'] = float('nan')
-        self.fetcher.last_data = nan_data
-        
-        # Test getting latest price
+        mock_fetch.return_value = nan_data
+
         price = self.fetcher.get_latest_price()
         self.assertIsNone(price)
     
